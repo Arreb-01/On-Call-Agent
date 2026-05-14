@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 load_dotenv()
@@ -41,3 +42,11 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 app.include_router(v1.router, prefix="/v1", tags=["v1"])
 app.include_router(v2.router, prefix="/v2", tags=["v2"])
 app.include_router(v3.router, prefix="/v3", tags=["v3"])
+
+
+@app.get("/sop/{doc_id}", response_class=HTMLResponse)
+async def sop_page(doc_id: str):
+    docs = app.state.sop_docs
+    if doc_id not in docs:
+        return HTMLResponse("<h1>文档不存在</h1>", status_code=404)
+    return HTMLResponse(content=docs[doc_id]["html"])

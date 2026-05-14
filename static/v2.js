@@ -28,7 +28,7 @@ function renderResults(results) {
     }
     resultsDiv.innerHTML = results.map(r => `
         <div class="result-item">
-            <h3>${escapeHtml(r.title)}</h3>
+            <h3><a href="/sop/${encodeURIComponent(r.id)}" target="_blank">${escapeHtml(r.title)}</a></h3>
             <p>${escapeHtml(r.snippet || '')}</p>
             <div class="score">ID: ${escapeHtml(r.id)} | 相关度: ${r.score}</div>
         </div>

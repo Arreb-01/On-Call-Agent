@@ -84,16 +84,21 @@ def run_agent_sync(messages: list):
     all_messages = [{"role": "system", "content": SYSTEM_PROMPT}] + messages
 
     for _ in range(MAX_TOOL_ROUNDS):
-        stream = client.chat.completions.create(
-            model="kimi-k2-0905-preview",
-            messages=all_messages,
-            tools=TOOLS,
-            tool_choice="auto",
-            temperature=0.3,
-            stream=True,
-        )
+        try:
+            stream = client.chat.completions.create(
+                model="kimi-k2.5",
+                messages=all_messages,
+                tools=TOOLS,
+                tool_choice="auto",
+                stream=True,
+            )
+        except Exception as e:
+            yield f"data: {json.dumps({'type': 'text', 'content': f'API 调用失败：{e}'}, ensure_ascii=False)}\n\n"
+            yield f"data: {json.dumps({'type': 'done'})}\n\n"
+            return
 
         content_parts = []
+        reasoning_parts = []
         tool_calls_accum: dict[int, dict] = {}
         finish_reason = None
 
@@ -105,6 +110,9 @@ def run_agent_sync(messages: list):
             if delta.content:
                 content_parts.append(delta.content)
                 yield f"data: {json.dumps({'type': 'text', 'content': delta.content}, ensure_ascii=False)}\n\n"
+
+            if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
+                reasoning_parts.append(delta.reasoning_content)
 
             if delta.tool_calls:
                 for tc in delta.tool_calls:
@@ -123,6 +131,8 @@ def run_agent_sync(messages: list):
         assistant_msg: dict = {"role": "assistant"}
         if content_parts:
             assistant_msg["content"] = "".join(content_parts)
+        if reasoning_parts:
+            assistant_msg["reasoning_content"] = "".join(reasoning_parts)
         if tool_calls_accum:
             assistant_msg["tool_calls"] = []
             assistant_msg["content"] = assistant_msg.get("content") or None
