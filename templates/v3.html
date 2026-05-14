@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On-Call 助手 - Agent 对话</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="/v1">Phase 1: 关键词搜索</a>
+        <a href="/v2">Phase 2: 语义搜索</a>
+        <a href="/v3" class="active">Phase 3: Agent 对话</a>
+    </nav>
+    <div class="agent-layout">
+        <div class="chat-panel">
+            <h1>On-Call Agent</h1>
+            <div id="chat-history"></div>
+            <div class="chat-box">
+                <input type="text" id="message" placeholder="描述你的 On-Call 问题..." autofocus>
+                <button id="send-btn">发送</button>
+                <button id="clear-btn" class="btn-secondary">清空</button>
+            </div>
+        </div>
+        <div class="tool-panel">
+            <h2>工具调用</h2>
+            <div id="tool-cards"></div>
+        </div>
+    </div>
+    <script src="/static/v3.js"></script>
+</body>
+</html>

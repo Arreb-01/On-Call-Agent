@@ -1,0 +1,228 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+nav {
+    background: #1a1a2e;
+    padding: 12px 24px;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover, nav a.active {
+    background: #16213e;
+    color: #fff;
+}
+
+main {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+h2 {
+    margin-bottom: 16px;
+    font-size: 18px;
+    color: #555;
+}
+
+/* Search pages */
+.search-box, .chat-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #4a90d9;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 15px;
+    background: #4a90d9;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover { background: #3a7bc8; }
+button:disabled { background: #aac; cursor: not-allowed; }
+.btn-secondary { background: #888; }
+.btn-secondary:hover { background: #777; }
+
+#results {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.result-item {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.result-item h3 { margin-bottom: 6px; font-size: 16px; }
+.result-item p { font-size: 14px; color: #666; }
+.result-item .score { font-size: 12px; color: #999; margin-top: 6px; }
+
+/* Phase 3: Agent layout */
+.agent-layout {
+    display: flex;
+    gap: 20px;
+    height: calc(100vh - 56px);
+    padding: 20px;
+}
+
+.chat-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chat-panel h1 {
+    margin-bottom: 16px;
+    font-size: 22px;
+}
+
+.tool-panel {
+    width: 320px;
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+}
+
+#chat-history {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    margin-bottom: 16px;
+    padding: 8px 0;
+}
+
+.msg {
+    padding: 10px 14px;
+    border-radius: 8px;
+    max-width: 85%;
+    font-size: 14px;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.msg.user {
+    background: #4a90d9;
+    color: #fff;
+    align-self: flex-end;
+}
+
+.msg.agent {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    align-self: flex-start;
+}
+
+/* Markdown rendering in agent bubbles */
+.msg.agent p { margin: 0.5em 0; }
+.msg.agent ul, .msg.agent ol { margin: 0.5em 0; padding-left: 1.5em; }
+.msg.agent li { margin: 0.2em 0; }
+.msg.agent code {
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 13px;
+}
+.msg.agent pre {
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 0.5em 0;
+}
+.msg.agent pre code { background: none; padding: 0; }
+.msg.agent strong { font-weight: 600; }
+.msg.agent h1, .msg.agent h2, .msg.agent h3, .msg.agent h4 {
+    margin: 0.8em 0 0.3em;
+    font-size: 1em;
+}
+
+/* Tool cards */
+#tool-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tool-card {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.tool-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.tool-fname {
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.tool-status {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+.tool-status.calling { background: #fff3cd; color: #856404; }
+.tool-status.done { background: #d4edda; color: #155724; }
+.tool-status.error { background: #f8d7da; color: #721c24; }
+
+.tool-card-body {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+    max-height: 80px;
+    overflow: hidden;
+    font-family: monospace;
+}

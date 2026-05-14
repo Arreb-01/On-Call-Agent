@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On-Call 助手 - 关键词搜索</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/v1">Phase 1: 关键词搜索</a>
+        <a href="/v2">Phase 2: 语义搜索</a>
+        <a href="/v3">Phase 3: Agent 对话</a>
+    </nav>
+    <main>
+        <h1>关键词搜索</h1>
+        <div class="search-box">
+            <input type="text" id="query" placeholder="输入关键词，如 OOM、CDN、故障..." autofocus>
+            <button id="search-btn">搜索</button>
+        </div>
+        <div id="results"></div>
+    </main>
+    <script src="/static/v1.js"></script>
+</body>
+</html>
